@@ -1,6 +1,6 @@
 # Ayurvedic Constitution Guide Skill
 
-This repository contains an OpenClaw skill draft for reflective Ayurvedic constitution assessment and low-risk nutrition, health, and lifestyle guidance.
+This repository contains an OpenClaw skill for reflective Ayurvedic constitution assessment and low-risk nutrition, health, and lifestyle guidance.
 
 The skill is intentionally instruction-only. It does not run code, request credentials, or require external services.
 
@@ -38,4 +38,33 @@ clawhub skill publish ./skills/ayurvedic-constitution-guide --dry-run
 
 ## Publishing
 
-ClawHub is the registry for OpenClaw skills. For a public listing, publish with the `clawhub` CLI under your own ClawHub owner handle. Use a pull request for review in this repository or in a curated catalog repository; do not open a PR against `openclaw/clawhub` unless you are changing the registry app or its documentation.
+ClawHub is the registry for OpenClaw skills. New skills are published with the `clawhub` CLI under an authenticated ClawHub owner handle; a PR against `openclaw/clawhub` is only appropriate for registry app/docs changes.
+
+Recommended source-aware dry run:
+
+```bash
+clawhub skill publish ./skills/ayurvedic-constitution-guide \
+  --slug ayurvedic-constitution-guide \
+  --name "Ayurvedic Constitution Guide" \
+  --source-repo slakov/AyurvedicSkill \
+  --source-commit "$(git rev-parse HEAD)" \
+  --source-ref main \
+  --source-path skills/ayurvedic-constitution-guide \
+  --topics ayurveda,wellness,nutrition,lifestyle,safety \
+  --changelog "Initial release: informal Ayurvedic constitution reflection with safety boundaries." \
+  --dry-run
+```
+
+When the dry run succeeds and you are logged in:
+
+```bash
+clawhub skill publish ./skills/ayurvedic-constitution-guide \
+  --slug ayurvedic-constitution-guide \
+  --name "Ayurvedic Constitution Guide" \
+  --source-repo slakov/AyurvedicSkill \
+  --source-commit "$(git rev-parse HEAD)" \
+  --source-ref main \
+  --source-path skills/ayurvedic-constitution-guide \
+  --topics ayurveda,wellness,nutrition,lifestyle,safety \
+  --changelog "Initial release: informal Ayurvedic constitution reflection with safety boundaries."
+```
