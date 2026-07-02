@@ -1,0 +1,15 @@
+name: ClawHub Skill Preview
+
+on:
+  pull_request:
+    paths:
+      - "skills/**"
+      - ".github/workflows/clawhub-skill-preview.yml"
+  workflow_dispatch:
+
+jobs:
+  dry-run:
+    uses: openclaw/clawhub/.github/workflows/skill-publish.yml@main
+    with:
+      root: skills
+      dry_run: true
